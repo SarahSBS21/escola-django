@@ -20,32 +20,44 @@
             Autor: {{ livro.autor }} <br>
             Editora: {{ livro.editora }} <br>
             Ano de publicação: {{ livro.ano_publicacao }} <br>
-            ISBN: {{ livro.isbn }}
+            ISBN: {{ livro.isbn }} <br><br>
+
+            {% if request.user.is_staff %}
+
+            <a href="{% url 'atualizar_livro' livro.id %}">
+                Editar
+            </a>
+
+            |
+
+            <a href="{% url 'excluir_livro' livro.id %}">
+                Excluir
+            </a>
+
+            {% endif %}
+
         </li>
 
         <hr>
 
         {% empty %}
+
         <li>Nenhum livro cadastrado.</li>
 
         {% endfor %}
     </ul>
 
-    {% if request.user.is_staff %}
+    <p>
+        <a href="{% url 'cadastrar_livro' %}">
+            Cadastrar novo livro
+        </a>
+    </p>
 
-    <a href="{% url 'atualizar_livro' livro.id %}">
-        Editar
-    </a>
-
-    <a href="{% url 'excluir_livro' livro.id %}">
-        Excluir
-    </a>
-
-    {% endif %}
-
-    <a href="{% url 'cadastrar_livro' %}">
-        Cadastrar novo livro
-    </a>
+    <p>
+        <a href="{% url 'inicio' %}">
+            Voltar ao início
+        </a>
+    </p>
 
 </body>
 

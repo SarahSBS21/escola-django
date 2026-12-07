@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -18,32 +19,44 @@
             Nome: {{ professor.nome }} <br>
             Disciplina: {{ professor.disciplina }} <br>
             Email: {{ professor.email }} <br>
-            Telefone: {{ professor.telefone }}
+            Telefone: {{ professor.telefone }} <br><br>
+
+            {% if request.user.is_staff %}
+
+            <a href="{% url 'atualizar_professor' professor.id %}">
+                Editar
+            </a>
+
+            |
+
+            <a href="{% url 'excluir_professor' professor.id %}">
+                Excluir
+            </a>
+
+            {% endif %}
+
         </li>
 
         <hr>
 
         {% empty %}
+
         <li>Nenhum professor cadastrado.</li>
 
         {% endfor %}
     </ul>
 
-        {% if request.user.is_staff %}
-
-        <a href="{% url 'atualizar_professor' professor.id %}">
-                    Editar
+    <p>
+        <a href="{% url 'cadastrar_professor' %}">
+            Cadastrar novo professor
         </a>
+    </p>
 
-        <a href="{% url 'excluir_professor' professor.id %}">
-                    Excluir
+    <p>
+        <a href="{% url 'inicio' %}">
+            Voltar ao início
         </a>
-
-        {% endif %}
-
-    <a href="{% url 'cadastrar_professor' %}">
-        Cadastrar novo professor 
-    </a>
+    </p>
 
 </body>
 
