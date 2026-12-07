@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Professor</title>
+</head>
+
+<body>
+
+    <h1>Excluir Professor</h1>
+
+    <p>
+        Deseja realmente excluir
+        {{ professor.nome }}?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">
+            Confirmar exclusão
+        </button>
+    </form>
+
+    <a href="{% url 'listar_professores' %}">
+        Cancelar
+    </a>
+
+</body>
+
+</html>

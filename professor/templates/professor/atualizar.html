@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Atualizar Professor</title>
+</head>
+
+<body>
+
+    <h1>Atualizar Professor</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Salvar alterações
+        </button>
+    </form>
+
+    <p>
+        <a href="{% url 'listar_professores' %}">
+            Cancelar
+        </a>
+    </p>
+
+</body>
+
+</html>

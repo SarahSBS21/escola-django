@@ -12,6 +12,9 @@ class Aluno(models.Model):
     matricula = models.CharField(max_length=20, blank=True)
     cpf = models.CharField(max_length=11, blank=True)
 
+    cnh = models.CharField(blank=True, null=True, max_length=15)
+    rg = models.CharField(blank= True, null=True, max_length=18)
+
     
     def __str__(self):
         return self.nome

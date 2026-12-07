@@ -1,6 +1,6 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.admin.views.decorators import staff_member_required
 from .models import Professor
-
 # Create your views here.
 def cadastrar(request):
 
@@ -32,4 +32,42 @@ def listar(request):
         request,
         'professor/listar.html',
         {'professores': professores}
+    )
+
+@staff_member_required
+def atualizar(request, id):
+
+    professor = get_object_or_404(Professor, id=id)
+
+    form = ProfessorForm(
+        request.POST if request.method == 'POST' else None,
+        instance=professor
+    )
+
+    if request.method == 'POST' and form.is_valid():
+
+        form.save()
+
+        return redirect('listar_professores')
+
+    return render(
+        request,
+        'professor/atualizar.html',
+        {'form': form, 'professor': professor}
+    )
+@staff_member_required
+def excluir(request, id):
+
+    professor = get_object_or_404(Professor, id=id)
+
+    if request.method == 'POST':
+
+        professor.delete()
+
+        return redirect('listar_professores')
+
+    return render(
+        request,
+        'professor/excluir.html',
+        {'professor': professor}
     )

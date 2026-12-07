@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -18,19 +19,51 @@
             Nome: {{ aluno.nome }} <br>
             Idade: {{ aluno.idade }} <br>
             Matrícula: {{ aluno.matricula }} <br>
-            CPF: {{ aluno.cpf }}
+            CPF: {{ aluno.cpf }} <br><br>
+
+            <a href="{% url 'atualizar' aluno.id %}">
+                Editar
+            </a>
+
+            |
+
+            <a href="{% url 'excluir' aluno.id %}">
+                Excluir
+            </a>
         </li>
 
         <hr>
 
+        {% if request.user.is_staff %}
+
+            <a href="{% url 'atualizar' aluno.id %}">
+                Editar
+            </a>
+
+             <a href="{% url 'excluir' aluno.id %}">
+                 Excluir
+            </a>
+
+        {% endif %}
+
         {% empty %}
+
         <li>Nenhum aluno cadastrado.</li>
+
         {% endfor %}
     </ul>
 
-    <a href="{% url 'cadastrar_alunos' %}">
-        Cadastrar novo aluno
-    </a>
+    <p>
+        <a href="{% url 'cadastrar_alunos' %}">
+            Cadastrar novo aluno
+        </a>
+    </p>
+
+    <p>
+        <a href="{% url 'inicio' %}">
+            Voltar ao início
+        </a>
+    </p>
 
 </body>
 
