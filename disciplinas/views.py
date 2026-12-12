@@ -1,4 +1,3 @@
-from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 
@@ -6,7 +5,6 @@ from .models import Disciplina
 from .forms import DisciplinaForm
 # Create your views here.
 
-@staff_member_required
 def cadastrar(request):
 
     form = DisciplinaForm(request.POST or None)
@@ -59,8 +57,6 @@ def pesquisar(request):
         }
     )
 
-
-@staff_member_required
 def atualizar(request, id):
 
     disciplina = get_object_or_404(Disciplina, id=id)
@@ -81,7 +77,7 @@ def atualizar(request, id):
     )
 
 
-@staff_member_required
+
 def excluir(request, id):
 
     disciplina = get_object_or_404(Disciplina, id=id)

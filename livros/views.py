@@ -1,12 +1,9 @@
-from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .models import Livro
 from .forms import LivroForm
 
-
-@staff_member_required
 def cadastrar(request):
 
     form = LivroForm(request.POST or None)
@@ -56,8 +53,6 @@ def pesquisar(request):
         }
     )
 
-
-@staff_member_required
 def atualizar(request, id):
 
     livro = get_object_or_404(Livro, id=id)
@@ -78,7 +73,6 @@ def atualizar(request, id):
     )
 
 
-@staff_member_required
 def excluir(request, id):
 
     livro = get_object_or_404(Livro, id=id)

@@ -1,4 +1,3 @@
-from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 
@@ -6,7 +5,6 @@ from .models import Professor
 from .forms import ProfessorForm
 
 
-@staff_member_required
 def cadastrar(request):
 
     form = ProfessorForm(request.POST or None)
@@ -55,8 +53,6 @@ def pesquisar(request):
         }
     )
 
-
-@staff_member_required
 def atualizar(request, id):
 
     professor = get_object_or_404(Professor, id=id)
@@ -77,7 +73,7 @@ def atualizar(request, id):
     )
 
 
-@staff_member_required
+
 def excluir(request, id):
 
     professor = get_object_or_404(Professor, id=id)

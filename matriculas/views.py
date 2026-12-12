@@ -1,4 +1,3 @@
-from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 
@@ -6,7 +5,6 @@ from .models import Matricula
 from .forms import MatriculaForm
 
 
-@staff_member_required
 def cadastrar(request):
 
     form = MatriculaForm(request.POST or None)
@@ -64,7 +62,6 @@ def pesquisar(request):
     )
 
 
-@staff_member_required
 def atualizar(request, id):
 
     matricula = get_object_or_404(Matricula, id=id)
@@ -85,7 +82,6 @@ def atualizar(request, id):
     )
 
 
-@staff_member_required
 def excluir(request, id):
 
     matricula = get_object_or_404(Matricula, id=id)

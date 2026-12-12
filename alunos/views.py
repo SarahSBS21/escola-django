@@ -1,4 +1,3 @@
-from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Q
 from django.shortcuts import render, redirect, get_object_or_404
 
@@ -10,7 +9,6 @@ def inicio(request):
     return redirect('index')
 
 
-@staff_member_required
 def cadastrar(request):
 
     form = AlunoForm(request.POST or None)
@@ -56,8 +54,6 @@ def pesquisar(request):
         {'alunos': alunos, 'nome': nome}
     )
 
-
-@staff_member_required
 def atualizar(request, id):
 
     aluno = get_object_or_404(Aluno, id=id)
@@ -77,8 +73,6 @@ def atualizar(request, id):
         {'form': form, 'aluno': aluno}
     )
 
-
-@staff_member_required
 def excluir(request, id):
 
     aluno = get_object_or_404(Aluno, id=id)
