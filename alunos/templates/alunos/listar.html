@@ -1,70 +1,60 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
+{% block titulo %}Alunos{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Alunos</title>
-</head>
+{% block conteudo %}
 
-<body>
+<h2>Lista de Alunos</h2>
 
-    <h1>Lista de Alunos</h1>
+<div class="acoes">
+    <a class="botao secundario" href="{% url 'pesquisar' %}">
+        Pesquisar
+    </a>
 
-    <ul>
-        {% for aluno in alunos %}
+    {% if request.user.is_staff %}
+    <a class="botao" href="{% url 'cadastrar_alunos' %}">
+        Cadastrar
+    </a>
+    {% endif %}
+</div>
 
-        <li>
-            Nome: {{ aluno.nome }} <br>
-            Idade: {{ aluno.idade }} <br>
-            Matrícula: {{ aluno.matricula }} <br>
-            CPF: {{ aluno.cpf }} <br><br>
+<div class="tabela-container">
+<table>
+    <tr>
+        <th>Nome</th>
+        <th>Matrícula</th>
+        <th>E-mail</th>
+        <th>Idade</th>
+        <th>Ações</th>
+    </tr>
 
-            <a href="{% url 'atualizar' aluno.id %}">
-                Editar
-            </a>
+    {% for aluno in alunos %}
+    <tr>
+        <td>{{ aluno.nome }}</td>
+        <td>{{ aluno.matricula }}</td>
+        <td>{{ aluno.email }}</td>
+        <td>{{ aluno.idade }}</td>
 
-            |
+        <td>
+            {% if request.user.is_staff %}
+            <div class="acoes">
+                <a class="botao secundario" href="{% url 'atualizar' aluno.id %}">
+                    Editar
+                </a>
 
-            <a href="{% url 'excluir' aluno.id %}">
-                Excluir
-            </a>
-        </li>
+                <a class="botao perigo" href="{% url 'excluir' aluno.id %}">
+                    Excluir
+                </a>
+            </div>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">Nenhum aluno encontrado.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
 
-        <hr>
-
-        {% if request.user.is_staff %}
-
-            <a href="{% url 'atualizar' aluno.id %}">
-                Editar
-            </a>
-
-             <a href="{% url 'excluir' aluno.id %}">
-                 Excluir
-            </a>
-
-        {% endif %}
-
-        {% empty %}
-
-        <li>Nenhum aluno cadastrado.</li>
-
-        {% endfor %}
-    </ul>
-
-    <p>
-        <a href="{% url 'cadastrar_alunos' %}">
-            Cadastrar novo aluno
-        </a>
-    </p>
-
-    <p>
-        <a href="{% url 'inicio' %}">
-            Voltar ao início
-        </a>
-    </p>
-
-</body>
-
-</html>
+{% endblock %}

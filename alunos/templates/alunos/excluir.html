@@ -1,33 +1,23 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
+{% block titulo %}Excluir Aluno{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Excluir Aluno</title>
-</head>
+{% block conteudo %}
 
-<body>
+<h2>Excluir Aluno</h2>
 
-    <h1>Excluir Aluno</h1>
+<p>Deseja excluir o aluno {{ aluno.nome }}?</p>
 
-    <p>
-        Deseja realmente excluir
-        {{ aluno.nome }}?
-    </p>
+<p>Atenção: suas matrículas relacionadas também serão excluídas.</p>
 
-    <form method="POST">
-        {% csrf_token %}
+<form method="POST">
+    {% csrf_token %}
 
-        <button type="submit">
-            Confirmar exclusão
-        </button>
-    </form>
+    <button type="submit">Confirmar exclusão</button>
+</form>
 
-    <a href="{% url 'listar_alunos' %}">
-        Cancelar
-    </a>
+<p>
+    <a href="{% url 'listar_alunos' %}">Cancelar</a>
+</p>
 
-</body>
-
-</html>
+{% endblock %}

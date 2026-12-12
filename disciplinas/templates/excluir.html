@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block titulo %}Excluir Disciplina{% endblock %}
+
+{% block conteudo %}
+
+<h2>Excluir Disciplina</h2>
+
+<p>Deseja excluir a disciplina {{ disciplina.nome }}?</p>
+
+<p>Atenção: suas matrículas relacionadas também serão excluídas.</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Confirmar exclusão</button>
+</form>
+
+<p><a href="{% url 'listar_disciplinas' %}">Cancelar</a></p>
+
+{% endblock %}

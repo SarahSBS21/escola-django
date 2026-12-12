@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block titulo %}Cadastrar Disciplina{% endblock %}
+
+{% block conteudo %}
+
+<h2>Cadastrar Disciplina</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Salvar cadastro</button>
+</form>
+
+<p><a href="{% url 'listar_disciplinas' %}">Voltar</a></p>
+
+{% endblock %}

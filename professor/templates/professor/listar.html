@@ -1,63 +1,57 @@
+{% extends 'base.html' %}
+{% block titulo %}Professores{% endblock %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
+{% block conteudo %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Professores</title>
-</head>
+<h2>Lista de Professores</h2>
 
-<body>
+<div class="acoes">
+    <a class="botao secundario" href="{% url 'pesquisar_professor' %}">
+        Pesquisar
+    </a>
 
-    <h1>Lista de Professores</h1>
+    {% if request.user.is_staff %}
+    <a class="botao" href="{% url 'cadastrar_professor' %}">
+        Cadastrar
+    </a>
+    {% endif %}
+</div>
 
-    <ul>
-        {% for professor in professores %}
+<div class="tabela-container">
+<table>
+    <tr>
+        <th>Nome</th>
+        <th>Disciplina</th>
+        <th>E-mail</th>
+        <th>Ações</th>
+    </tr>
 
-        <li>
-            Nome: {{ professor.nome }} <br>
-            Disciplina: {{ professor.disciplina }} <br>
-            Email: {{ professor.email }} <br>
-            Telefone: {{ professor.telefone }} <br><br>
+    {% for professor in professores %}
+    <tr>
+        <td>{{ professor.nome }}</td>
+        <td>{{ professor.disciplina }}</td>
+        <td>{{ professor.email }}</td>
 
+        <td>
             {% if request.user.is_staff %}
+            <div class="acoes">
+                <a class="botao secundario" href="{% url 'atualizar_professor' professor.id %}">
+                    Editar
+                </a>
 
-            <a href="{% url 'atualizar_professor' professor.id %}">
-                Editar
-            </a>
-
-            |
-
-            <a href="{% url 'excluir_professor' professor.id %}">
-                Excluir
-            </a>
-
+                <a class="botao perigo" href="{% url 'excluir_professor' professor.id %}">
+                    Excluir
+                </a>
+            </div>
             {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">Nenhum professor encontrado.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
 
-        </li>
-
-        <hr>
-
-        {% empty %}
-
-        <li>Nenhum professor cadastrado.</li>
-
-        {% endfor %}
-    </ul>
-
-    <p>
-        <a href="{% url 'cadastrar_professor' %}">
-            Cadastrar novo professor
-        </a>
-    </p>
-
-    <p>
-        <a href="{% url 'inicio' %}">
-            Voltar ao início
-        </a>
-    </p>
-
-</body>
-
-</html>
+{% endblock %}

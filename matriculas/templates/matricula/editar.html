@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block titulo %}Editar Matrícula{% endblock %}
+
+{% block conteudo %}
+
+<h2>Editar Matrícula</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Salvar alterações</button>
+</form>
+
+<p><a href="{% url 'listar_matriculas' %}">Cancelar</a></p>
+
+{% endblock %}

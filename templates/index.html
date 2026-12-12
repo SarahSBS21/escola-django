@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block titulo %}Página Inicial{% endblock %}
+{% block conteudo %}
+    <h2>Bem-vindo ao Sistema Acadêmico</h2>
+    <p>Selecione uma opção no menu de navegação.</p>
+
+    <div class="painel">
+
+    <div class="cartao">
+        <h3>Alunos</h3>
+
+        <div class="acoes">
+            <a class="botao" href="{% url 'listar_alunos' %}">Listar</a>
+            <a class="botao secundario" href="{% url 'pesquisar' %}">Pesquisar</a>
+
+            {% if request.user.is_staff %}
+                <a class="botao" href="{% url 'cadastrar_alunos' %}">Cadastrar</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="cartao">
+        <h3>Professores</h3>
+
+        <div class="acoes">
+            <a class="botao" href="{% url 'listar_professores' %}">Listar</a>
+            <a class="botao secundario" href="{% url 'pesquisar_professor' %}">Pesquisar</a>
+
+            {% if request.user.is_staff %}
+                <a class="botao" href="{% url 'cadastrar_professor' %}">Cadastrar</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="cartao">
+        <h3>Livros</h3>
+
+        <div class="acoes">
+            <a class="botao" href="{% url 'listar_livros' %}">Listar</a>
+            <a class="botao secundario" href="{% url 'pesquisar_livro' %}">Pesquisar</a>
+
+            {% if request.user.is_staff %}
+                <a class="botao" href="{% url 'cadastrar_livro' %}">Cadastrar</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="cartao">
+        <h3>Disciplinas</h3>
+
+        <div class="acoes">
+            <a class="botao" href="{% url 'listar_disciplinas' %}">Listar</a>
+            <a class="botao secundario" href="{% url 'pesquisar_disciplina' %}">Pesquisar</a>
+
+            {% if request.user.is_staff %}
+                <a class="botao" href="{% url 'cadastrar_disciplina' %}">Cadastrar</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="cartao">
+        <h3>Matrículas</h3>
+
+        <div class="acoes">
+            <a class="botao" href="{% url 'listar_matriculas' %}">Listar</a>
+            <a class="botao secundario" href="{% url 'pesquisar_matricula' %}">Pesquisar</a>
+
+            {% if request.user.is_staff %}
+                <a class="botao" href="{% url 'cadastrar_matricula' %}">Cadastrar</a>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<p>Para cadastrar, editar ou excluir, entre com sua conta administrativa.</p>
+
+{% endblock %}

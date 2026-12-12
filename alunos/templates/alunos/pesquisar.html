@@ -1,69 +1,44 @@
+{% extends 'base.html' %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
+{% block titulo %}Pesquisar Alunos{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <title>Lista de Alunos</title>
-</head>
+{% block conteudo %}
 
-<body>
+<h2>Pesquisar Alunos</h2>
 
-    <h1>Lista de Alunos</h1>
+<form method="GET" class="pesquisa">
+    <input
+        type="text"
+        name="nome"
+        value="{{ nome }}"
+        placeholder="Nome, matrícula ou e-mail"
+    >
 
-    <table border="1">
+    <button type="submit">Pesquisar</button>
+</form>
 
-        <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>Email</th>
-            <th>Idade</th>
-            <th>Ações</th>
-        </tr>
+<table>
+    <tr>
+        <th>Nome</th>
+        <th>Matrícula</th>
+        <th>E-mail</th>
+    </tr>
 
-        {% for aluno in alunos %}
+    {% for aluno in alunos %}
+    <tr>
+        <td>{{ aluno.nome }}</td>
+        <td>{{ aluno.matricula }}</td>
+        <td>{{ aluno.email }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">Nenhum resultado encontrado.</td>
+    </tr>
+    {% endfor %}
+</table>
 
-        <tr>
-            <td>{{ aluno.id }}</td>
-            <td>{{ aluno.nome }}</td>
-            <td>{{ aluno.email }}</td>
-            <td>{{ aluno.idade }}</td>
+<p>
+    <a href="{% url 'listar_alunos' %}">Voltar</a>
+</p>
 
-            <td>
-                <a href="{% url 'atualizar' aluno.id %}">
-                    Editar
-                </a>
-
-                <a href="{% url 'excluir' aluno.id %}">
-                    Excluir
-                </a>
-            </td>
-        </tr>
-
-        {% empty %}
-
-        <tr>
-            <td colspan="5">
-                Nenhum aluno encontrado.
-            </td>
-        </tr>
-
-        {% endfor %}
-
-    </table>
-
-    <p>
-        <a href="{% url 'cadastrar_alunos' %}">
-            Cadastrar novo aluno
-        </a>
-    </p>
-
-    <p>
-        <a href="{% url 'inicio' %}">
-            Voltar ao início
-        </a>
-    </p>
-
-</body>
-
-</html>
+{% endblock %}

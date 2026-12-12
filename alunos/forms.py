@@ -14,5 +14,7 @@ class AlunoForm(forms.ModelForm):
             'telefone',
             'endereco',
             'matricula',
-            'cpf'
+            'cpf',
+            'rg',
+            'cnh'
         ]

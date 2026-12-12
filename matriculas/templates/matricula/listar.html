@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block titulo %}Matrículas{% endblock %}
+
+{% block conteudo %}
+
+<h2>Lista de Matrículas</h2>
+
+<div class="acoes">
+    <a class="botao secundario" href="{% url 'pesquisar_matricula' %}">
+        Pesquisar
+    </a>
+
+    {% if request.user.is_staff %}
+    <a class="botao" href="{% url 'cadastrar_matricula' %}">
+        Cadastrar
+    </a>
+    {% endif %}
+</div>
+
+<div class="tabela-container">
+<table>
+    <tr>
+        <th>Número</th>
+        <th>Aluno</th>
+        <th>Disciplina</th>
+        <th>Curso</th>
+        <th>Situação</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for matricula in matriculas %}
+    <tr>
+        <td>{{ matricula.numero }}</td>
+        <td>{{ matricula.aluno }}</td>
+        <td>{{ matricula.disciplina }}</td>
+        <td>{{ matricula.curso }}</td>
+        <td>{{ matricula.situacao }}</td>
+
+        <td>
+            {% if request.user.is_staff %}
+            <div class="acoes">
+                <a class="botao secundario" href="{% url 'atualizar_matricula' matricula.id %}">
+                    Editar
+                </a>
+
+                <a class="botao perigo" href="{% url 'excluir_matricula' matricula.id %}">
+                    Excluir
+                </a>
+            </div>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">Nenhuma matrícula encontrada.</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+{% endblock %}

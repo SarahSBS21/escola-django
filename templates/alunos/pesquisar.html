@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block titulo %}Cadastro de Alunos{% endblock %}
+{% block conteudo %}
+<h2>Cadastrar Aluno</h2>
+<form method="POST">
+    {% csrf_token %}
+    <label>Nome:</label>
+    <input type="text" name="nome" required><br><br>
+    <label>Matrícula:</label>
+    <input type="text" name="matricula" required><br><br>
+    <label>E-mail:</label>
+    <input type="email" name="email" required><br><br>
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}

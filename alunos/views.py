@@ -1,40 +1,34 @@
-from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.admin.views.decorators import staff_member_required
+from django.db.models import Q
+from django.shortcuts import render, redirect, get_object_or_404
+
 from .models import Aluno
 from .forms import AlunoForm
-# Create your views here.
 
+
+def inicio(request):
+    return redirect('index')
+
+
+@staff_member_required
 def cadastrar(request):
 
-    if request.method == 'POST':
-        nome = request.POST['nome']
-        idade = request.POST['idade']
-        email = request.POST['email']
-        telefone = request.POST['telefone']
-        endereco = request.POST['endereco']
+    form = AlunoForm(request.POST or None)
 
-        matricula = request.POST['matricula']
-        cpf = request.POST['cpf']
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('listar_alunos')
 
-        aluno = Aluno(
-            nome=nome,
-            idade=idade,
-            email=email,
-            telefone=telefone,
-            endereco=endereco,
-            matricula=matricula,
-            cpf=cpf
-        )
-
-        aluno.save()
- 
-
-    return render(request, 'alunos/cadastrar.html')
+    return render(
+        request,
+        'alunos/cadastrar.html',
+        {'form': form}
+    )
 
 
 def listar(request):
 
-    alunos = Aluno.objects.all()
+    alunos = Aluno.objects.all().order_by('nome')
 
     return render(
         request,
@@ -42,36 +36,19 @@ def listar(request):
         {'alunos': alunos}
     )
 
-@staff_member_required
-def atualizar(request, id):
-
-    aluno = get_object_or_404(Aluno, id=id)
-
-    form = AlunoForm(
-        request.POST if request.method == 'POST' else None,
-        instance=aluno
-    )
-
-    if request.method == 'POST' and form.is_valid():
-
-        form.save()
-
-        return redirect('listar_alunos')
-
-    return render(
-        request,
-        'alunos/atualizar.html',
-        {'form': form, 'aluno': aluno}
-    )
-
 
 def pesquisar(request):
 
-    nome = request.GET.get('nome', '')
+    nome = request.GET.get('nome', '').strip()
 
-    alunos = Aluno.objects.filter(
-        nome__icontains=nome
-    ) if nome else Aluno.objects.none()
+    alunos = Aluno.objects.none()
+
+    if nome:
+        alunos = Aluno.objects.filter(
+            Q(nome__icontains=nome) |
+            Q(matricula__icontains=nome) |
+            Q(email__icontains=nome)
+        ).order_by('nome')
 
     return render(
         request,
@@ -79,15 +56,35 @@ def pesquisar(request):
         {'alunos': alunos, 'nome': nome}
     )
 
+
+@staff_member_required
+def atualizar(request, id):
+
+    aluno = get_object_or_404(Aluno, id=id)
+
+    form = AlunoForm(
+        request.POST or None,
+        instance=aluno
+    )
+
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        return redirect('listar_alunos')
+
+    return render(
+        request,
+        'alunos/editar.html',
+        {'form': form, 'aluno': aluno}
+    )
+
+
 @staff_member_required
 def excluir(request, id):
 
     aluno = get_object_or_404(Aluno, id=id)
 
     if request.method == 'POST':
-
         aluno.delete()
-
         return redirect('listar_alunos')
 
     return render(
@@ -95,8 +92,3 @@ def excluir(request, id):
         'alunos/excluir.html',
         {'aluno': aluno}
     )
-
-def inicio(request):
-
-    return render(request, 'alunos/inicio.html')
-

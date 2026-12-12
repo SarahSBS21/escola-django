@@ -1,56 +1,17 @@
+{% extends 'base.html' %}
+{% block titulo %}Cadastrar Livro{% endblock %}
 
-<!DOCTYPE html>
-<html lang="pt-br">
+{% block conteudo %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro de Livros</title>
-</head>
+<h2>Cadastrar Livro</h2>
 
-<body>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
 
-    <h1>Formulário de Cadastro de Livros</h1>
+    <button type="submit">Salvar cadastro</button>
+</form>
 
-    <form method="POST">
-        {% csrf_token %}
+<p><a href="{% url 'listar_livros' %}">Voltar</a></p>
 
-        <p>
-            <input type="text" name="titulo"
-                   placeholder="Título do livro" required>
-        </p>
-
-        <p>
-            <input type="text" name="autor"
-                   placeholder="Nome do autor" required>
-        </p>
-
-        <p>
-            <input type="text" name="editora"
-                   placeholder="Editora" required>
-        </p>
-
-        <p>
-            <input type="number" name="ano_publicacao"
-                   placeholder="Ano de publicação" required>
-        </p>
-
-        <p>
-            <input type="text" name="isbn"
-                   placeholder="ISBN do livro"
-                   maxlength="13" required>
-        </p>
-
-        <input type="submit" value="Cadastrar">
-
-    </form>
-
-    <p>
-        <a href="{% url 'listar_livros' %}">
-            Ver livros cadastrados
-        </a>
-    </p>
-
-</body>
-
-</html>
+{% endblock %}
