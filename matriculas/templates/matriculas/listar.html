@@ -36,7 +36,6 @@
         <td>{{ matricula.situacao }}</td>
 
         <td>
-            {% if request.user.is_staff %}
             <div class="acoes">
                 <a class="botao secundario" href="{% url 'atualizar_matricula' matricula.id %}">
                     Editar
@@ -46,7 +45,7 @@
                     Excluir
                 </a>
             </div>
-            {% endif %}
+          
         </td>
     </tr>
     {% empty %}

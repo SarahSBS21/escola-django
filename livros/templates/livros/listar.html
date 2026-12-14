@@ -35,7 +35,7 @@
         <td>{{ livro.isbn }}</td>
 
         <td>
-            {% if request.user.is_staff %}
+           
             <div class="acoes">
                 <a class="botao secundario" href="{% url 'atualizar_livro' livro.id %}">
                     Editar
@@ -45,7 +45,7 @@
                     Excluir
                 </a>
             </div>
-            {% endif %}
+            
         </td>
     </tr>
     {% empty %}
