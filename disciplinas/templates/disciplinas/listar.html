@@ -34,7 +34,7 @@
         <td>{{ disciplina.professor|default:"—" }}</td>
 
         <td>
-            {% if request.user.is_staff %}
+           
             <div class="acoes">
                 <a class="botao secundario" href="{% url 'atualizar_disciplina' disciplina.id %}">
                     Editar
